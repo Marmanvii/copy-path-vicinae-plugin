@@ -11,6 +11,8 @@ No dependencies, no background processes. It talks to Vicinae's own file index a
 | **Copy Path** | Fuzzy-search Vicinae's file index, or paste a path (`~/Documents`, `/etc/hosts`, `./dist`), then copy it. |
 | **Copy Path with Picker** | Pick one or more files and folders with the native picker and copy their paths, one per line. |
 
+On an empty query the first row is **Browse files and folders…**, so `Enter` goes straight to the native picker. Type anything to search the index instead.
+
 Both commands share the same copy actions, so you can always copy a different format than the one configured as default.
 
 ## Formats

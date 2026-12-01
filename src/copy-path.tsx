@@ -7,7 +7,6 @@ import {
   List,
   openExtensionPreferences,
 } from "@vicinae/api";
-import { homedir } from "node:os";
 import { useEffect, useMemo, useState } from "react";
 import { BrowseForm } from "./components/browse-form";
 import { CopyPreferences, copyPaths, readPreferences } from "./lib/clipboard";
@@ -85,15 +84,15 @@ function PathItem({ entry, preferences }: PathItemProps) {
   );
 }
 
-function BrowseItem() {
+function BrowseItem({ subtitle }: { subtitle: string }) {
   return (
     <List.Item
       title="Browse files and folders…"
-      subtitle="Pick with the native file picker"
+      subtitle={subtitle}
       icon={Icon.Folder}
       actions={
         <ActionPanel>
-          <Action.Push title="Browse" icon={Icon.Folder} target={<BrowseForm />} />
+          <Action.Push title="Open Picker" icon={Icon.Folder} target={<BrowseForm />} />
           <Action
             title="Open Extension Preferences"
             icon={Icon.Cog}
@@ -105,8 +104,10 @@ function BrowseItem() {
   );
 }
 
-function suggestionEntry(path: string): PathEntry {
-  return resolveEntry(path) ?? makeEntry(path, "Directory");
+function cwdEntryFrom(props: LaunchProps<{ arguments: Record<string, string> }> | undefined): PathEntry | undefined {
+  const cwd = props?.cwd;
+  if (!cwd) return undefined;
+  return resolveEntry(cwd) ?? makeEntry(cwd, "Directory");
 }
 
 export default function CopyPath(props?: LaunchProps<{ arguments: Record<string, string> }>) {
@@ -163,11 +164,9 @@ export default function CopyPath(props?: LaunchProps<{ arguments: Record<string,
     [results, typedEntry],
   );
 
-  const hasEntries = entries.length > 0 || typedEntry !== undefined;
   const isSearching = query.trim().length > 0;
-
-  const homeEntry = useMemo(() => suggestionEntry(homedir()), []);
-  const cwdEntry = useMemo(() => (props?.cwd ? suggestionEntry(props.cwd) : undefined), [props?.cwd]);
+  const hasEntries = entries.length > 0 || typedEntry !== undefined;
+  const cwdEntry = useMemo(() => cwdEntryFrom(props), [props]);
 
   return (
     <List
@@ -213,15 +212,15 @@ export default function CopyPath(props?: LaunchProps<{ arguments: Record<string,
       )}
 
       {!isSearching && (
-        <List.Section title="Start from">
+        <List.Section title="Pick a file or folder">
           {cwdEntry !== undefined && <PathItem entry={cwdEntry} preferences={preferences} />}
-          <PathItem entry={homeEntry} preferences={preferences} />
+          <BrowseItem subtitle="Enter opens the native picker" />
         </List.Section>
       )}
 
-      {!hasEntries && !error && (
-        <List.Section title="Or">
-          <BrowseItem />
+      {isSearching && !hasEntries && error === undefined && (
+        <List.Section title="No matches">
+          <BrowseItem subtitle="Pick with the native file picker instead" />
         </List.Section>
       )}
     </List>

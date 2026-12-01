@@ -9,10 +9,6 @@ import { useState } from "react";
 import { copyPaths, readPreferences } from "../lib/clipboard";
 import { COPY_FORMATS, CopyFormat, formatDefinition, formatPath, isCopyFormat } from "../lib/paths";
 
-/**
- * Native file/folder picker. Used both as a standalone command and pushed from
- * the search command.
- */
 export function BrowseForm() {
   const preferences = readPreferences();
   const [selection, setSelection] = useState<string[]>([]);

@@ -5,13 +5,11 @@ import { basename, dirname, extname } from "node:path";
 export type PathCategory = "Directory" | "Image" | "Video" | "Audio" | "Document" | "Archive" | "Application" | "Other";
 
 export interface PathEntry {
-  /** Absolute path, without a trailing slash unless it is the root. */
   path: string;
   name: string;
   parent: string;
   category: PathCategory;
   mimeType?: string;
-  /** Populated when the entry could be stat'ed. */
   isDirectory: boolean;
 }
 
@@ -40,17 +38,12 @@ export function makeEntry(path: string, category: PathCategory = "Other", mimeTy
   };
 }
 
-/**
- * Reads filesystem metadata for a path typed by the user or picked with the
- * native picker. Returns `undefined` when the path does not exist.
- */
 export function resolveEntry(input: string): PathEntry | undefined {
   try {
     const stats = statSync(input);
-    if (stats.isDirectory()) {
-      return { ...makeEntry(input, "Directory"), isDirectory: true };
-    }
-    return { ...makeEntry(input, guessCategory(input), undefined), isDirectory: false };
+    return stats.isDirectory()
+      ? { ...makeEntry(input, "Directory"), isDirectory: true }
+      : { ...makeEntry(input, guessCategory(input)), isDirectory: false };
   } catch {
     return existsSync(input) ? makeEntry(input) : undefined;
   }
@@ -84,8 +77,6 @@ export function iconFor(entry: PathEntry): Icon {
       return Icon.Music;
     case "Application":
       return Icon.AppWindow;
-    case "Archive":
-      return Icon.BlankDocument;
     default:
       return Icon.BlankDocument;
   }

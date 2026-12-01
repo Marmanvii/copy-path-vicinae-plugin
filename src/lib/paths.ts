@@ -1,16 +1,11 @@
 import { homedir } from "node:os";
 import { basename, dirname, resolve } from "node:path";
 
-/**
- * The way a path is rendered before it lands in the clipboard.
- */
 export type CopyFormat = "absolute" | "tilde" | "quoted" | "uri" | "name" | "parent";
 
 export interface CopyFormatDefinition {
   value: CopyFormat;
-  /** Human friendly label, also used for the preference dropdown. */
   title: string;
-  /** Example output, shown in the picker form. */
   example: string;
 }
 
@@ -39,9 +34,6 @@ export function formatLabel(format: CopyFormat): string {
   return formatDefinition(format).title;
 }
 
-/**
- * Expands a leading `~` and normalizes the result into an absolute path.
- */
 export function toAbsolute(input: string): string {
   let expanded = input;
   if (input === "~") {
@@ -52,19 +44,12 @@ export function toAbsolute(input: string): string {
   return resolve(expanded);
 }
 
-/**
- * Replaces the home directory prefix with `~` when possible.
- */
 export function toTildePath(path: string): string {
   if (path === HOME) return "~";
   if (path.startsWith(`${HOME}/`)) return `~/${path.slice(HOME.length + 1)}`;
   return path;
 }
 
-/**
- * Wraps a path in single quotes so it can be pasted into a POSIX shell.
- * Embedded single quotes are escaped using the `'\''` idiom.
- */
 export function quoteShell(path: string): string {
   return `'${path.split("'").join("'\\''")}'`;
 }

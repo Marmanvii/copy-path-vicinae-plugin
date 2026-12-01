@@ -28,10 +28,6 @@ function preview(text: string): string {
   return singleLine.length > 90 ? `${singleLine.slice(0, 89)}…` : singleLine;
 }
 
-/**
- * Copies every path using the requested format, one path per line, then
- * reports the result with a toast.
- */
 export async function copyPaths(paths: string[], format: CopyFormat, closeWindow: boolean): Promise<boolean> {
   if (paths.length === 0) {
     await showToast({
