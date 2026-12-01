@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "name": "copy-path",
+  "title": "Copy Path",
+  "description": "Copy the path of any file or folder, as an absolute path, a ~/ path, a shell-quoted string or a file:// URI.",
+  "icon": "icon.png",
+  "author": "Marmanvii",
+  "license": "MIT",
+  "categories": [
+    "Productivity",
+    "System"
+  ],
+  "keywords": [
+    "path",
+    "copy",
+    "clipboard",
+    "file",
+    "folder",
+    "directory"
+  ],
+  "platforms": [
+    "Linux",
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "copy-path",
+      "title": "Copy Path",
+      "subtitle": "Copy a file or folder path",
+      "description": "Search files and folders indexed by Vicinae, or type a path, and copy it in the format you need.",
+      "mode": "view",
+      "keywords": [
+        "path",
+        "copy",
+        "file",
+        "folder"
+      ]
+    },
+    {
+      "name": "browse-path",
+      "title": "Copy Path with Picker",
+      "subtitle": "Pick files or folders to copy",
+      "description": "Pick one or more files and folders with the native picker and copy their paths.",
+      "mode": "view",
+      "keywords": [
+        "path",
+        "copy",
+        "pick",
+        "file",
+        "folder"
+      ]
+    }
+  ],
+  "preferences": [
+    {
+      "name": "copyFormat",
+      "title": "Copy format",
+      "description": "Format used by the primary copy action and pre-selected in the picker.",
+      "type": "dropdown",
+      "required": true,
+      "default": "absolute",
+      "data": [
+        {
+          "title": "Absolute",
+          "value": "absolute"
+        },
+        {
+          "title": "Home relative (~/…)",
+          "value": "tilde"
+        },
+        {
+          "title": "Shell quoted",
+          "value": "quoted"
+        },
+        {
+          "title": "file:// URI",
+          "value": "uri"
+        },
+        {
+          "title": "File name only",
+          "value": "name"
+        },
+        {
+          "title": "Parent folder",
+          "value": "parent"
+        }
+      ]
+    },
+    {
+      "name": "closeWindowAfterCopy",
+      "title": "Copying",
+      "label": "Close the window after copying",
+      "description": "Close the Vicinae window once a path has been copied.",
+      "type": "checkbox",
+      "required": false,
+      "default": false
+    }
+  ],
+  "scripts": {
+    "build": "vici build",
+    "dev": "vici develop",
+    "lint": "vici lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@vicinae/api": "^0.31.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.9.2",
+    "@types/react": "19.1.17",
+    "typescript": "^5.9.2"
+  }
+}
