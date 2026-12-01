@@ -24,6 +24,14 @@
   ],
   "commands": [
     {
+      "name": "selected-path",
+      "title": "Copy Selected Path",
+      "subtitle": "Finder selection or copied files",
+      "description": "Copy the path of the files selected in Finder, or of files copied in a file manager.",
+      "mode": "no-view",
+      "keywords": ["path", "copy", "selected", "finder"]
+    },
+    {
       "name": "copy-path",
       "title": "Copy Path",
       "subtitle": "Copy a file or folder path",

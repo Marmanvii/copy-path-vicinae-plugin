@@ -9,6 +9,7 @@ No dependencies, no background processes. It talks to Vicinae's own file index a
 | Command | What it does |
 | --- | --- |
 | **Copy Path** | Fuzzy-search Vicinae's file index, or paste a path (`~/Documents`, `/etc/hosts`, `./dist`), then copy it. |
+| **Copy Selected Path** | Copy the files selected in Finder (macOS) or the files you copied in a file manager. |
 | **Copy Path with Picker** | Pick one or more files and folders with the native picker and copy their paths, one per line. |
 
 On an empty query the first row is **Browse files and folders…**, so `Enter` goes straight to the native picker. Type anything to search the index instead.
@@ -27,6 +28,16 @@ Both commands share the same copy actions, so you can always copy a different fo
 | Parent folder | `~/Documents` |
 
 Paths selected in the picker are joined with a newline, which is exactly what shells expect: `cp $(…)` or `rm a b c`.
+
+## Selected files
+
+`Copy Selected Path` is a no-view command, meant to be bound to a shortcut.
+
+- **macOS** — reads `selection` from Finder through AppleScript (`osascript`). The first run asks for Automation permission; grant it to Vicinae.
+- **Linux** — file managers expose no API for their current selection, so the command reads the `file://` URIs that land on the clipboard when you copy files (`Ctrl+C` in Nautilus, Dolphin, Thunar, Nemo, …). Copy the files, then run the command.
+- If neither source has a file, the command reports that nothing was selected.
+
+The Raycast **Copy Path** extension cannot provide this under Vicinae: it relies on macOS-only Finder AppleScript and the Accessibility API, and Vicinae's Raycast compatibility layer lists AppleScript extensions as impossible. On Linux there is no equivalent selection API to emulate either.
 
 ## Preferences
 
@@ -79,12 +90,14 @@ npm run build       # vici build
 ├── assets/icon.png
 └── src
     ├── copy-path.tsx       # search command
+    ├── selected-path.ts    # Finder selection / clipboard command
     ├── browse-path.tsx     # picker command
     ├── components
     │   └── browse-form.tsx
     └── lib
         ├── clipboard.ts    # copying + toasts + preferences
         ├── files.ts        # file index search, icons, entry metadata
+        ├── selection.ts    # Finder AppleScript + clipboard file URIs
         └── paths.ts        # path formatting
 ```
 
